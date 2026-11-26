@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { etiquetaOrigen, type Imagen } from "@andrei-leads/core";
+import type { Imagen } from "@andrei-leads/core";
 
 import { cn } from "@/lib/utils";
 
@@ -31,21 +31,17 @@ type Props = {
   prioridad?: "high" | "low" | "auto";
   /** Foto dentro de un enlace que ya tiene texto, o miniatura que repite otra: `alt=""`. */
   decorativa?: boolean;
-  /** «ninguna»: sin etiqueta de origen (miniaturas que repiten una foto ya etiquetada). */
+  /** Se acepta por compatibilidad: en esta web no se pinta ninguna etiqueta. */
   sinEtiqueta?: boolean;
   className?: string;
   /** Capas extra («Antes», «Después», «Terminado», precio…), colocadas por quien la usa. */
   children?: ReactNode;
 };
 
-/** Pastilla de origen (entrega §6): blanco al 92 %, texto `texto` de 12 px, abajo a la izquierda. */
-export const ETIQUETA =
-  "pointer-events-none absolute bottom-2.5 left-2.5 z-[2] rounded-pastilla bg-velo-etiqueta px-2.5 py-1.5 font-texto text-xs leading-none font-normal text-texto";
-
 /**
  * Pieza base del registro (kit/registry/base/Foto.tsx), reestilada en «Fachada nueva»: radio de
  * 16 px y la etiqueta de `imagen.origen` en una pastilla blanca abajo a la izquierda (encargo §8).
- * La de IA es obligatoria (AI Act, art. 50.4) y se lee también con lector de pantalla.
+ * En esta web no se pinta la etiqueta de origen (decisión de Ysst, 26/11/2026).
  */
 export function Foto({
   imagen,
@@ -56,11 +52,9 @@ export function Foto({
   calidad,
   prioridad,
   decorativa,
-  sinEtiqueta,
   className,
   children,
 }: Props) {
-  const etiqueta = sinEtiqueta ? undefined : etiquetaOrigen(imagen);
   return (
     <div className={cn("relative overflow-hidden rounded-foto bg-alterna", PROPORCION[proporcion], className)}>
       <Image
@@ -75,7 +69,6 @@ export function Foto({
         className="object-cover"
       />
       {children}
-      {etiqueta && <span className={ETIQUETA}>{etiqueta}</span>}
     </div>
   );
 }
