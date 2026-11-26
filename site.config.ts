@@ -1,6 +1,6 @@
 // Demo para Serrano Carpintería Metálica (Horta-Guinardó, Barcelona). Datos y reseñas de su ficha de Google
 // (26/11/2026). Su ficha no tiene fotos propias: todas las fotos son de IA del template (etiqueta «Imagen
-// generada con IA») y no hay obras en /trabajos. PENDIENTE con el cliente: email, móvil/WhatsApp, nombreLegal y
+// generada con IA») y no hay obras en /trabajos. PENDIENTE con el cliente: email, nombreLegal y
 // nif (provisionales) y sus fotos de trabajos antes de publicar con indexar: true. Ver CLIENTE-REAL.md.
 import { defineSiteConfig } from "@andrei-leads/core";
 
@@ -14,7 +14,8 @@ export default defineSiteConfig({
     tipoSchema: ["HomeAndConstructionBusiness"],
   },
   contacto: {
-    telefono: "+34934070757", // fijo de la ficha
+    telefono: "+34637551553", // móvil que dio ysst (fijo de la ficha: 934 07 07 57)
+    whatsapp: "+34637551553",
     email: "info@serranocarpinteria.example", // PROVISIONAL: la ficha no trae email
     direccion: { calle: "Carrer de la Conca de Tremp, 123", cp: "08032", ciudad: "Barcelona", provincia: "Barcelona" },
     horario: [
@@ -67,7 +68,7 @@ export default defineSiteConfig({
       descripcion: "Rejas a medida para ventanas y balcones, montadas en los plazos acordados.",
       contenido: ["Medimos cada ventana y montamos las rejas a medida, en la fecha que acordamos contigo."],
       incluye: ["Medición", "Rejas a medida", "Montaje"],
-      imagenes: [],
+      imagenes: [{ src: "/fotos-ia/servicio-rejas.jpg", alt: "Reja negra de forja con volutas en la ventana de un bajo", origen: "ia" }],
       preguntas: [],
     },
     {
@@ -76,7 +77,7 @@ export default defineSiteConfig({
       descripcion: "Barandillas para ventanas y balcones, a la medida del hueco.",
       contenido: ["Montamos barandillas de protección en ventanas y balcones. Cuéntanos qué material buscas y te decimos qué opciones tenemos."],
       incluye: ["Medición", "Barandilla a medida", "Montaje"],
-      imagenes: [],
+      imagenes: [{ src: "/fotos-ia/servicio-barandillas.jpg", alt: "Barandilla de hierro negro en el balcón de una ventana, vista desde la calle", origen: "ia" }],
       preguntas: [],
     },
   ],
